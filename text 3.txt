@@ -1,0 +1,33 @@
+import streamlit as st
+from data import food_data
+import random
+
+st.set_page_config(page_title="Virtual pH Lab", layout="centered")
+
+st.title("🧪 Virtual pH Testing Lab (Food Technology)")
+st.write("Select a food sample and test its pH value.")
+
+# Select food
+food = st.selectbox("Choose a food sample:", list(food_data.keys()))
+
+if st.button("Test pH"):
+    ph_value = food_data[food]["ph"]
+    
+    # Add slight randomness to simulate real experiment
+    simulated_ph = round(ph_value + random.uniform(-0.2, 0.2), 2)
+    
+    st.subheader(f"🔍 pH Value: {simulated_ph}")
+    
+    # Interpretation
+    if simulated_ph < 7:
+        st.error("This is Acidic")
+    elif simulated_ph > 7:
+        st.success("This is Basic")
+    else:
+        st.info("This is Neutral")
+    
+    st.write("📌 Observation:", food_data[food]["status"])
+
+    # Simple pH scale visualization
+    st.write("### pH Scale")
+    st.progress(simulated_ph / 14)

@@ -1,0 +1,10 @@
+food_data = {
+    "Milk": {"ph": 6.5, "status": "Slightly acidic, fresh milk"},
+    "Lemon Juice": {"ph": 2.0, "status": "Highly acidic"},
+    "Tomato": {"ph": 4.3, "status": "Acidic"},
+    "Coffee": {"ph": 5.0, "status": "Mildly acidic"},
+    "Baking Soda Solution": {"ph": 8.5, "status": "Basic"},
+    "Vinegar": {"ph": 2.5, "status": "Acidic"},
+    "Water": {"ph": 7.0, "status": "Neutral"},
+    "Spoiled Milk": {"ph": 4.5, "status": "Acidic, spoiled"}
+}
